@@ -91,7 +91,7 @@ function currentYearJakarta(): string {
   }).format(new Date())
 }
 
-const LINK_CLS = 'text-[14px] font-normal text-white/90 transition-colors hover:text-white'
+const LINK_CLS = 'text-sm font-normal text-white/90 transition-colors hover:text-white'
 
 function SocialIcons() {
   return (
@@ -121,7 +121,7 @@ function SocialIcons() {
 
 function AppButtons() {
   return (
-    <div className="flex flex-col items-start gap-3 sm:flex-row">
+    <div className="flex flex-col items-start gap-2 sm:flex-row">
       <a
         href="https://play.google.com/store/apps/details?id=co.tempo.media"
         target="_blank"
@@ -168,7 +168,7 @@ function TrustBadges({ position = 'center' }: { position?: 'left' | 'center' }) 
 function CategoryLinks({ section }: { section: (typeof TOP_LINKS)[number] }) {
   return (
     <>
-      <h3 className="mb-4 text-[14px] font-bold uppercase tracking-wide">{section.title}</h3>
+      <h3 className="mb-2.5 text-sm md:text-base font-bold uppercase tracking-wide">{section.title}</h3>
       <ul className="flex flex-col gap-2.5 max-lg:gap-1.5">
         {section.links.map((link) => (
           <li key={link.name}>
@@ -185,7 +185,7 @@ function CategoryLinks({ section }: { section: (typeof TOP_LINKS)[number] }) {
 function Quote() {
   return (
     <>
-      <p className="text-[15px] leading-relaxed text-white/90">
+      <p className="text-[13px] md:text-sm leading-relaxed text-white/90">
         &ldquo;The foundation of our journalism is not one that takes sides with any single faction.
         We believe that virtue as well as vice is not the monopoly of any one party. We believe the
         duty of the press is not to spread prejudice, but to eradicate it; not to sow hatred, but to
@@ -217,30 +217,30 @@ export function FooterSection({ className, baseUrl = '', ...props }: FooterSecti
       {...props}
     >
       {/* Mobile layout */}
-      <div className="px-6 py-8 lg:hidden">
-        <img src={tempoEnLogo} alt="Tempo English" className="h-auto w-[120px]" />
-        <div className="mt-5 w-full">
+      <div className="p-6 lg:hidden">
+        <img src={tempoEnLogo} alt="Tempo English" className="h-auto w-30" />
+        <div className="mt-3 w-full">
           <Quote />
         </div>
-        <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6">
+        <div className="my-6 grid grid-cols-2 gap-x-6 gap-y-6">
           {[TOP_LINKS[0], TOP_LINKS[1], TOP_LINKS[2], TOP_LINKS[3]].map((section) => (
             <div key={section.title}>
               <CategoryLinks section={section} />
             </div>
           ))}
         </div>
-        <div className="mt-8 grid grid-cols-2 gap-x-6 border-t border-white/30 py-6 ">
+        <div className="md:mt-8 grid grid-cols-2 gap-x-6 border-t border-white/30 py-6">
           <div>
-            <h3 className="mb-4 text-[14px] font-bold">Social Media</h3>
+            <h3 className="mb-3 text-sm font-bold">Social Media</h3>
             <SocialIcons />
           </div>
           <div>
-            <h3 className="mb-4 text-[14px] font-bold">Download Tempo App</h3>
+            <h3 className="mb-3 text-sm font-bold">Download Tempo App</h3>
             <AppButtons />
           </div>
         </div>
-        <div className="flex flex-col items-center gap-4 border-t border-white/30 pt-6 text-left">
-          <p className="w-full text-[14px] text-white/90">
+        <div className="flex flex-col items-center gap-2 border-t border-white/30 pt-4 text-left">
+          <p className="w-full text-[11px] text-white/90">
             © {year} Tempo English All Rights Reserved
             <span aria-hidden="true"> · </span>
             <a href={withBase(baseUrl, PRIVACY_PATH)} className="hover:text-white hover:underline">
@@ -274,9 +274,9 @@ export function FooterSection({ className, baseUrl = '', ...props }: FooterSecti
             </div>
           ))}
           <div className="flex flex-col px-4 lg:pl-8">
-            <h3 className="mb-4 text-[14px] font-bold">Social Media</h3>
+            <h3 className="mb-4 text-sm md:text-base font-bold">Social Media</h3>
             <SocialIcons />
-            <h3 className="mb-4 text-[14px] font-bold">DOWNLOAD APP</h3>
+            <h3 className="mb-4 text-sm md:text-base font-bold">DOWNLOAD APP</h3>
             <AppButtons />
           </div>
         </div>
@@ -303,7 +303,7 @@ export function FooterSection({ className, baseUrl = '', ...props }: FooterSecti
           </div>
         </div>
         <div className="flex flex-col items-center justify-center gap-4 pt-8 text-center sm:flex-row">
-          <p className="text-[14px] text-white/90">© {year} Tempo English All Rights Reserved</p>
+          <p className="text-sm md:text-base text-white/90">© {year} Tempo English All Rights Reserved</p>
           <TrustBadges />
         </div>
       </div>
