@@ -16,20 +16,27 @@ import type {
 
 const SUBSCRIPTION_DETAIL_URL = 'https://tempo.co/users/subscriptions'
 
+/** Subscription pinned to the top for each non-default template. */
+const pinnedSubscription: Partial<Record<MemberzoneTemplate, string>> = {
+  teras: 'Teras',
+  'tempo-english': 'Tempo English Plus',
+}
+
 function orderSubscriptions(
   subscriptions: MemberzoneSubscription[],
   templateFor: MemberzoneTemplate,
 ): MemberzoneSubscription[] {
   const ordered = [...subscriptions]
-  if (templateFor === 'teras') {
-    const idx = ordered.findIndex((s) => s.name === 'Teras')
-    if (idx > -1) {
-      const [teras] = ordered.splice(idx, 1)
-      ordered.unshift(teras)
-    }
-  } else if (templateFor === 'tempo') {
-    const order = ['Tempo Plus', 'Teras', 'Tempo VIP']
+  if (templateFor === 'tempo') {
+    const order = ['Tempo Plus', 'Teras', 'Tempo English Plus', 'Tempo VIP']
     ordered.sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name))
+    return ordered
+  }
+  const pinned = pinnedSubscription[templateFor]
+  const idx = ordered.findIndex((s) => s.name === pinned)
+  if (idx > -1) {
+    const [item] = ordered.splice(idx, 1)
+    ordered.unshift(item)
   }
   return ordered
 }

@@ -1,4 +1,4 @@
-import { TempoPlusLogo, TempoVipLogo, TerasLogo } from '@/icons/logos'
+import { TempoEnglishPlusLogo, TempoPlusLogo, TempoVipLogo, TerasLogo } from '@/icons/logos'
 import {
   UserIcon,
   SettingsIcon,
@@ -8,7 +8,7 @@ import {
 } from '@/icons/menu'
 import type { MemberzoneSubscription, MemberzoneMenuItem, SocialLink } from './types'
 
-/** Default Tempo subscription rows (Tempo Plus, Teras, Tempo VIP). */
+/** Default Tempo subscription rows (Tempo Plus, Teras, Tempo English Plus, Tempo VIP). */
 export const defaultSubscriptions: MemberzoneSubscription[] = [
   {
     name: 'Tempo Plus',
@@ -21,6 +21,12 @@ export const defaultSubscriptions: MemberzoneSubscription[] = [
     link: 'https://teras.id/',
     icon: TerasLogo,
     accessKey: 'teras_plus',
+  },
+  {
+    name: 'Tempo English Plus',
+    link: 'https://en.tempo.co/',
+    icon: TempoEnglishPlusLogo,
+    accessKey: 'tempo_english_plus',
   },
   {
     name: 'Tempo VIP',

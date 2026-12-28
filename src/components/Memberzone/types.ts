@@ -1,7 +1,7 @@
 import type { ComponentType, SVGProps } from 'react'
 
 /** Which product the Memberzone is being rendered for. Controls ordering/menu rules. */
-export type MemberzoneTemplate = 'tempo' | 'teras'
+export type MemberzoneTemplate = 'tempo' | 'teras' | 'tempo-english'
 
 /** Minimal user shape required to render the Memberzone panel. */
 export interface MemberzoneUser {

@@ -1,4 +1,4 @@
-export { TempoPlusLogo, TempoVipLogo, TerasLogo } from './logos'
+export { TempoPlusLogo, TempoVipLogo, TerasLogo, TempoEnglishPlusLogo } from './logos'
 export { InstagramIcon, XIcon, FacebookIcon, socialIcons, type SocialIconName } from './social'
 export {
   UserIcon,

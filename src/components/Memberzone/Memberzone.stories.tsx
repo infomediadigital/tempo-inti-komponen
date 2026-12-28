@@ -21,7 +21,7 @@ const meta: Meta<typeof MemberzonePanel> = {
     ssoUrl: 'https://sso.tempo.co',
   },
   argTypes: {
-    templateFor: { control: 'inline-radio', options: ['tempo', 'teras'] },
+    templateFor: { control: 'inline-radio', options: ['tempo', 'teras', 'tempo-english'] },
     side: { control: 'inline-radio', options: ['left', 'right'] },
   },
 }
@@ -35,6 +35,12 @@ export const VipActive: Story = {
   args: {
     templateFor: 'tempo',
     user: { ...dummyUser, vipSubscription: true },
+  },
+}
+export const TempoEnglish: Story = {
+  args: {
+    templateFor: 'tempo-english',
+    user: { ...dummyUser, contentAccess: [...(dummyUser.contentAccess ?? []), 'tempo_english_plus'] },
   },
 }
 export const OpenByDefault: Story = {
