@@ -30,6 +30,32 @@ describe('MemberzonePanel', () => {
     expect(screen.getAllByText('Tidak Aktif').length).toBeGreaterThanOrEqual(1)
   })
 
+  it('shows Tempo English Plus status', async () => {
+    render(
+      <MemberzonePanel
+        user={{ ...user, contentAccess: ['tempo_english_plus'] }}
+        templateFor="tempo"
+        ssoUrl="https://sso.tempo.co"
+        defaultOpen
+      />,
+    )
+    expect(await screen.findByText('Tempo English Plus')).toBeInTheDocument()
+    expect(screen.getAllByText('Aktif')).toHaveLength(1)
+  })
+
+  it.each([
+    ['tempo', ['Tempo Plus', 'Teras', 'Tempo English Plus', 'Tempo VIP']],
+    ['teras', ['Teras', 'Tempo Plus', 'Tempo English Plus', 'Tempo VIP']],
+    ['tempo-english', ['Tempo English Plus', 'Tempo Plus', 'Teras', 'Tempo VIP']],
+  ] as const)('orders subscriptions for the %s template', async (templateFor, expected) => {
+    render(<MemberzonePanel user={user} templateFor={templateFor} ssoUrl="https://sso.tempo.co" defaultOpen />)
+    await screen.findByText('Status Langganan')
+    const names = expected.map((n) => screen.getByRole('link', { name: n }))
+    const all = Array.from(document.querySelectorAll<HTMLElement>("a"))
+    const positions = names.map((el) => all.indexOf(el))
+    expect(positions).toEqual([...positions].sort((a, b) => a - b))
+  })
+
   it('hides "Artikel Tersimpan" for the teras template', async () => {
     render(<MemberzonePanel user={user} templateFor="teras" ssoUrl="https://sso.tempo.co" defaultOpen />)
     expect(await screen.findByText('Informasi Akun')).toBeInTheDocument()

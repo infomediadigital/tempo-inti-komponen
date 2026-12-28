@@ -1,4 +1,6 @@
 import type { SVGProps } from 'react'
+import { cn } from '@/utils/cn'
+import tempoEnglishPlusIcon from '@/assets/images/icon-tempo-english-plus.svg?inline'
 
 /** Tempo Plus subscription logo. */
 export function TempoPlusLogo(props: SVGProps<SVGSVGElement>) {
@@ -55,5 +57,19 @@ export function TerasLogo(props: SVGProps<SVGSVGElement>) {
         </clipPath>
       </defs>
     </svg>
+  )
+}
+
+/** Tempo English Plus subscription logo (wide "PLUS" badge, 34x15). */
+export function TempoEnglishPlusLogo({ className }: SVGProps<SVGSVGElement>) {
+  return (
+    <img
+      src={tempoEnglishPlusIcon}
+      alt=""
+      width={34}
+      height={15}
+      aria-hidden="true"
+      className={cn(className, 'h-auto w-[34px] shrink-0')}
+    />
   )
 }
